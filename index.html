@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<meta name="theme-color" content="#101014" />
+		<meta name="description" content="A little universe made of us." />
+
+		<title>AFTERLIGHT — A Little Universe</title>
+
+		<!-- Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+		<link
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&family=Vazirmatn:wght@300;400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+
+		<link rel="stylesheet" href="css/style.css" />
+
+		<link rel="stylesheet" href="css/surprise.css" />
+		<script src="js/main.js" defer></script>
+		<script src="js/lyrics.js" defer></script>
+		<script src="js/letter.js" defer></script>
+		<script src="js/surprise.js" defer></script>
+	</head>
+
+	<body>
+		<!-- Background -->
+		<div class="background">
+			<div class="stars" id="stars"></div>
+			<div class="ambient-glow"></div>
+			<div class="noise"></div>
+		</div>
+
+		<!-- Language Switcher -->
+		<header class="top-bar">
+			<div class="brand">
+				<span class="brand-symbol">✦</span>
+				<span>PRIVATE UNIVERSE</span>
+			</div>
+
+			<div class="language-switch">
+				<button class="lang-btn active" data-lang="en">EN</button>
+				<span class="lang-divider">/</span>
+				<button class="lang-btn" data-lang="fa">FA</button>
+			</div>
+		</header>
+
+		<!-- Main Landing Page -->
+		<main class="main-content" id="landing">
+			<div class="orbital-system">
+				<div class="orbit orbit-one"></div>
+				<div class="orbit orbit-two"></div>
+
+				<div class="central-orb">
+					<div class="orb-inner"></div>
+					<div class="orb-light"></div>
+				</div>
+
+				<span class="floating-star star-one">✧</span>
+				<span class="floating-star star-two">✦</span>
+				<span class="floating-star star-three">✧</span>
+			</div>
+
+			<section class="hero">
+				<p class="eyebrow" data-i18n="eyebrow">A WORLD BEYOND THE ORDINARY</p>
+				<div class="dedication">
+					<span class="dedication-label">A LITTLE UNIVERSE MADE FOR</span>
+					<h2 class="partner-name">Vista</h2>
+				</div>
+
+				<h1 class="main-title">AFTERLIGHT<span class="title-dot">.</span></h1>
+
+				<div class="title-line"></div>
+
+				<p class="subtitle" data-i18n="subtitle">
+					Somewhere between all the moments,<br />
+					there is a little world that belongs to us.
+				</p>
+
+				<p class="description" data-i18n="description">
+					A collection of memories, feelings and little pieces of forever.
+				</p>
+
+				<button class="enter-button" id="enterButton">
+					<span data-i18n="enter">ENTER OUR WORLD</span>
+
+					<span class="button-arrow">↗</span>
+				</button>
+
+				<p class="bottom-note" data-i18n="bottom">
+					MADE OF MEMORIES · KEPT BETWEEN US
+				</p>
+			</section>
+		</main>
+
+		<!-- Surprise scene -->
+		<section class="welcome-screen hidden" id="welcomeScreen">
+			<div class="stage">
+				<div class="gift-wrap hidden" id="countdown">
+					<div class="gift" id="gift"><span class="g-lid"></span><span class="g-box"></span></div>
+					<p class="cd-title" id="cdTitle"></p>
+					<div class="cd" id="cd"></div>
+				</div>
+				<div class="en-msg hidden" id="enMsg" dir="ltr"></div>
+				<p class="intro-line" id="introLine"></p>
+				<button class="envelope hidden" id="envelope" aria-label="open the letter">
+					<span class="env-body"></span><span class="env-flap"></span><span class="env-seal">♥</span>
+					<em id="envHint"></em>
+				</button>
+				<article class="letter hidden" id="letter">
+					<div id="letterText"></div>
+					<p class="signature" id="signature"></p>
+					<div class="heart">♥</div>
+					<p class="anniv" id="anniv"></p>
+					<p class="counter" id="counter"></p>
+				</article>
+			</div>
+			<button class="mute-btn hidden" id="muteBtn" aria-label="music">♪</button>
+		</section>
+		<audio id="song" src="assets/music/song.m4a" loop preload="auto"></audio>
+
+		<footer class="footer">
+			<span>✦</span>
+			<span data-i18n="footer">AN UNIVERSE OF TWO</span>
+			<span>✦</span>
+		</footer>
+	</body>
+</html>
