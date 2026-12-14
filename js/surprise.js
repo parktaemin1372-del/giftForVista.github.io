@@ -49,6 +49,29 @@ async function countdown() {
   wrap.classList.add("out"); await wait(900); wrap.classList.add("hidden");
 }
 
+// name gate between the gift and the first message
+async function gate() {
+  const form = document.createElement("form"); form.className = "gate"; form.dir = "ltr";
+  form.setAttribute("role", "dialog"); form.setAttribute("aria-labelledby", "gateTitle");
+  form.innerHTML = `<span class="gate-star">✦</span>
+    <label class="gate-title" id="gateTitle" for="gateName">What's your name?</label>
+    <input id="gateName" type="text" autocomplete="off" autocapitalize="words" spellcheck="false">
+    <button type="submit" class="gate-btn">UNLOCK ↗</button>
+    <p class="gate-error" aria-live="polite"></p>`;
+  document.querySelector(".stage").append(form);
+  const input = form.querySelector("input"), error = form.querySelector(".gate-error");
+  input.focus();
+  await new Promise(res => form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (input.value.trim().toLowerCase() === "vista") return res();
+    error.textContent = "This universe isn't yours… try again ♥";
+    form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
+    input.select();
+  }));
+  input.blur();
+  form.classList.add("out"); await wait(900); form.remove();
+}
+
 async function english() {
   const box = $("enMsg"), lines = [...L.en.split("\n"), L.sign.en];
   const btn = document.createElement("button"); btn.className = "next-btn"; btn.textContent = "Next, darling ♥";
@@ -90,7 +113,7 @@ function render() {
 
 enter.addEventListener("click", async () => {
   await wait(1300);
-  await countdown(); await english(); await intro();
+  await countdown(); await gate(); await english(); await intro();
 });
 env.addEventListener("click", async () => {
   env.classList.add("open"); await wait(1100);
